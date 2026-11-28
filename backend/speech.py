@@ -290,7 +290,7 @@ class Speech:
             if self.detect_wake(pcm, gap, now) or not self.awake_until:
                 return
             if self.model is None:
-                self.model = self.wake_detector.model if self.wake_detector else Model(str(ROOT / "models/vosk-model-small-cn-0.22"))
+                self.model = self.wake_detector.model if self.wake_detector else Model(os.path.relpath(ROOT / "models/vosk-model-small-cn-0.22"))
             if self.recognizer is None or gap:
                 self.recognizer = KaldiRecognizer(self.model, 16000)
                 self.utterance.clear()
