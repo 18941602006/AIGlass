@@ -1,5 +1,6 @@
 """Local keyword spotting plus constrained pronunciation matching for Edith."""
 import json
+import os
 from pathlib import Path
 import re
 import numpy as np
@@ -25,7 +26,7 @@ class WakeDetector:
             num_threads=2, keywords_score=1.5, keywords_threshold=.25,
             num_trailing_blanks=1, provider='cpu',
         )
-        self.model = Model(str(ROOT / 'models/vosk-model-small-cn-0.22'))
+        self.model = Model(os.path.relpath(ROOT / 'models/vosk-model-small-cn-0.22'))
         self.reset()
 
     def reset(self):
